@@ -19,6 +19,7 @@ import {
 } from "../pages/production.views.helpers";
 import { orderTableLabel } from "@/modules/orders/helpers/orders.helper";
 import { formatStringDate } from "@/shared/lib/utils";
+import { OrderDetailCustomization } from "@/modules/orders/components/order-detail-customization.component";
 
 type ProductColumn = {
   key: OrderDetailStatus;
@@ -192,6 +193,11 @@ export const ProductionProductsBoardView = ({
                                   />
                                 </div>
                               )}
+                            <OrderDetailCustomization
+                              detail={detail}
+                              order={order}
+                              className="pl-4"
+                            />
                             {detail.description && (
                               <span className="text-xs text-muted-foreground">
                                 Nota: {detail.description}

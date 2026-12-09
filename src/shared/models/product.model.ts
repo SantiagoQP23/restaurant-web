@@ -11,4 +11,6 @@ export interface Product {
   unitCost: number;
   quantity: number;
   options: ProductOption[];
+  /** COMBO: a combo made of other products (plans/combos.md). */
+  type?: "PRODUCT" | "COMBO";
 }
