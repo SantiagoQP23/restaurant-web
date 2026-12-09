@@ -1,3 +1,4 @@
+import { OrderDetailCustomization } from "../components/order-detail-customization.component";
 import * as React from "react";
 import {
   Card,
@@ -240,7 +241,9 @@ export const OrdersPage = () => {
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 <div className="flex flex-col gap-3">
-                  {selectedOrder.details.map((detail) => (
+                  {selectedOrder.details
+                    .filter((detail) => !detail.parentDetailId)
+                    .map((detail) => (
                     <div key={detail.id} className="flex flex-col gap-1">
                       <div className="flex items-center justify-between text-sm">
                         <span className="font-medium">
@@ -250,6 +253,10 @@ export const OrdersPage = () => {
                           {formatCurrency(detail.amount)}
                         </span>
                       </div>
+                      <OrderDetailCustomization
+                        detail={detail}
+                        order={selectedOrder}
+                      />
                       {detail.description && (
                         <span className="text-xs text-muted-foreground">
                           Nota: {detail.description}

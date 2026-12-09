@@ -1,3 +1,4 @@
+import type { OrderDetailModifier } from "./order-detail-modifier.model";
 import type { OrderDetailStatus, OrderType } from "./order.model";
 import type { ProductOption } from "./product-option.model";
 import type { Product } from "./product.model";
@@ -19,7 +20,11 @@ export interface OrderDetail {
   price: number;
   typeOrderDetail: OrderType;
   productOption?: ProductOption;
-  // tags: Tag[];
+  /** Options, extras and removed ingredients picked for this line. */
+  modifiers?: OrderDetailModifier[];
+  /** Set on the products inside a combo: the combo's own line. */
+  parentDetailId?: string | null;
+  tags?: { id: string; name: string }[];
   createdBy?: User;
   updatedBy?: User;
 }
