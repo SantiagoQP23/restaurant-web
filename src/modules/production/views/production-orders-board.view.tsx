@@ -115,8 +115,7 @@ export const ProductionOrdersBoardView = ({
                         <ProductionOrderDetail
                           key={detail.id}
                           detail={detail}
-                          orderId={order.id}
-                          orderType={order.type}
+                          order={order}
                         />
                       ))}
                     </div>

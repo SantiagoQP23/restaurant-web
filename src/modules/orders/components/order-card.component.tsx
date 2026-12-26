@@ -65,10 +65,10 @@ const paymentLabel = (paymentStatus: OrderPaymentStatus) => {
 };
 
 export const OrderCard = ({ order, isSelected, onClick }: Props) => {
-  const totalItems = order.details.reduce(
-    (total, detail) => total + detail.quantity,
-    0,
-  );
+  // The products inside a combo are counted by the combo's own line.
+  const totalItems = order.details
+    .filter((detail) => !detail.parentDetailId)
+    .reduce((total, detail) => total + detail.quantity, 0);
 
   return (
     <Card

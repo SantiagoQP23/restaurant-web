@@ -28,8 +28,14 @@ interface GetErrorMessageOptions {
   fallback?: string;
 }
 
-const translateCode = (code: string | undefined) =>
-  code && i18n.exists(`errors.${code}`) ? i18n.t(`errors.${code}`) : undefined;
+// `details` fills placeholders like {{productName}} in the message.
+const translateCode = (
+  code: string | undefined,
+  details?: Record<string, unknown>,
+) =>
+  code && i18n.exists(`errors.${code}`)
+    ? i18n.t(`errors.${code}`, details ?? {})
+    : undefined;
 
 /**
  * Mensaje para mostrar al usuario en su idioma a partir de cualquier error.
@@ -50,7 +56,7 @@ export const getErrorMessage = (
     (apiError.fromServer && !isGenericCode) ||
     apiError.code === GenericErrorCodes.NETWORK_ERROR
   ) {
-    const specific = translateCode(apiError.code);
+    const specific = translateCode(apiError.code, apiError.details);
     if (specific) return specific;
   }
 

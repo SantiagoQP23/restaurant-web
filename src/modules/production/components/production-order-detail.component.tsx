@@ -16,7 +16,12 @@ import {
 } from "@/shared/components/ui/dialog";
 import { Progress } from "@/shared/components/ui/progress";
 import type { OrderDetail } from "@/shared/models/order-detail.model";
-import { OrderDetailStatus, OrderType } from "@/shared/models/order.model";
+import {
+  OrderDetailStatus,
+  type Order,
+  OrderType,
+} from "@/shared/models/order.model";
+import { OrderDetailCustomization } from "@/modules/orders/components/order-detail-customization.component";
 import NiceModal from "@ebay/nice-modal-react";
 import { ArrowRight, Edit, MoreVertical, Pause, Plus } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
@@ -32,15 +37,12 @@ import { useNow } from "@/shared/hooks/useNow";
 
 interface Props {
   detail: OrderDetail;
-  orderId: string;
-  orderType: OrderType;
+  order: Order;
 }
 
-export const ProductionOrderDetail = ({
-  detail,
-  orderId,
-  orderType,
-}: Props) => {
+export const ProductionOrderDetail = ({ detail, order }: Props) => {
+  const orderId = order.id;
+  const orderType: OrderType = order.type;
   const { mutate: update } = useOrders().updateOrderDetail;
   const [isOpen, setIsOpen] = useState(false);
   const now = useNow();
@@ -143,6 +145,7 @@ export const ProductionOrderDetail = ({
                   Opcion: {detail.productOption.name}
                 </span>
               )}
+              <OrderDetailCustomization detail={detail} order={order} />
               {detail.description && (
                 <span className="text-xs text-muted-foreground">
                   Nota: {detail.description}
@@ -225,6 +228,7 @@ export const ProductionOrderDetail = ({
             <div className="font-medium">
               {detail.quantity - detail.qtyDelivered}x {detail.product.name}{" "}
               {detail.productOption &&
+                !detail.parentDetailId &&
                 detail.price !== detail.productOption?.price &&
                 `($${detail.price})`}
               {showProductOptionName && ` ${detail.productOption!.name}`}
@@ -295,6 +299,11 @@ export const ProductionOrderDetail = ({
         )}
       </div>
 
+      <OrderDetailCustomization
+        detail={detail}
+        order={order}
+        className="pl-5"
+      />
       {detail.typeOrderDetail !== orderType && (
         <span className="text-xs text-muted-foreground">
           {t(`orderTypes.${detail.typeOrderDetail}`)}

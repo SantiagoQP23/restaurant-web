@@ -1,3 +1,5 @@
+import { OrderDetailCustomization } from "@/modules/orders/components/order-detail-customization.component";
+import { isComboLine } from "@/modules/orders/helpers/order-detail-customization.helper";
 import { OrderDetailStatus, type Order } from "@/shared/models/order.model";
 import type { OrderDetail } from "@/shared/models/order-detail.model";
 import type { Product } from "@/shared/models/product.model";
@@ -62,7 +64,8 @@ const detailsByStatus = (
       details: order.details.filter(
         (detail) =>
           detail.status === status &&
-          detail.product.productionArea.id === productionAreaId,
+          detail.product.productionArea.id === productionAreaId &&
+          !isComboLine(detail, order),
       ),
     }))
     .filter((entry) => entry.details.length > 0);
@@ -110,6 +113,7 @@ export const ProductionPage = () => {
             (detail) =>
               detail.status === column.key &&
               detail.product.productionArea.id === productionAreaId &&
+              !isComboLine(detail, order) &&
               matchesQuery(detail),
           )
           .map((detail) => ({ order, detail })),
@@ -198,6 +202,7 @@ export const ProductionPage = () => {
           (detail) =>
             detail.status === OrderDetailStatus.CANCELLED &&
             detail.product.productionArea.id === productionAreaId &&
+            !isComboLine(detail, order) &&
             matchesQuery(detail),
         )
         .map((detail) => ({ order, detail })),
@@ -301,6 +306,7 @@ export const ProductionPage = () => {
                       <Badge variant="outline">{orderTableLabel(order)}</Badge>
                     </div>
                   </div>
+                  <OrderDetailCustomization detail={detail} order={order} />
                   <div className="text-xs text-muted-foreground">
                     Creado:{" "}
                     {formatStringDate(detail.createdAt, "DD/MM/YYYY HH:mm")}
