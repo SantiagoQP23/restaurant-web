@@ -67,8 +67,9 @@ export const getErrorMessage = (
   }
 
   return (
-    translateCode(apiError.status ? STATUS_CODES[apiError.status] : undefined) ??
-    i18n.t("errors.UNKNOWN_ERROR")
+    translateCode(
+      apiError.status ? STATUS_CODES[apiError.status] : undefined,
+    ) ?? i18n.t("errors.UNKNOWN_ERROR")
   );
 };
 

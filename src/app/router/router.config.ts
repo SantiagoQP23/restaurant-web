@@ -30,7 +30,7 @@ import {
   welcomeRoute,
   tablesSetupRoute,
 } from "@/modules/setup/router/setup.router";
-import { ordersRoute } from "@/modules/orders/router/orders.router";
+import { ordersRouteTree } from "@/modules/orders/router/orders.router";
 import { settingsRouteTree } from "@/modules/settings/router/settings.router";
 import { tablesRoute } from "@/modules/tables/router/tables.router";
 import { menuRoute } from "@/modules/menu/router/menu.router";
@@ -108,7 +108,7 @@ const routeTree = rootRoute.addChildren([
     reportsRoute,
     incomesRoute,
     inventoryRouteTree,
-    ordersRoute,
+    ordersRouteTree,
     productionRoute,
     menuRoute,
     settingsRouteTree,

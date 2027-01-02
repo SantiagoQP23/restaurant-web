@@ -1,6 +1,8 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { OrderType } from "@/core/orders/enums/order-type.enum";
+import { useNewOrderStore } from "@/modules/pos/store/new-order.store";
 import { Settings2 } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Chip } from "@/shared/components/ui/chip";
@@ -20,6 +22,7 @@ type StatusFilter = "all" | "available" | "occupied";
 export const TablesPage = () => {
   const { t } = useTranslation();
   const isAdmin = useIsAdmin();
+  const navigate = useNavigate();
   const tablesQuery = useTables().getAllTablesQuery;
   const areasQuery = useTableAreas();
   const orders = useOrdersStore((state) => state.orders);
@@ -149,7 +152,28 @@ export const TablesPage = () => {
         ))
       )}
 
-      <TableOrdersPanel table={selected} onClose={() => setSelectedId(null)} />
+      <TableOrdersPanel
+        table={selected}
+        onClose={() => setSelectedId(null)}
+        onNewOrder={(table) => {
+          // Like the app: the order draft moves to this table, dine in.
+          const draft = useNewOrderStore.getState();
+          draft.openDraft("order");
+          draft.setTable(table);
+          if (draft.orderType !== OrderType.IN_PLACE) {
+            draft.setOrderType(OrderType.IN_PLACE);
+            draft.setDetails(
+              useNewOrderStore
+                .getState()
+                .details.map((line) => ({
+                  ...line,
+                  typeOrderDetail: OrderType.IN_PLACE,
+                })),
+            );
+          }
+          navigate({ to: "/app/orders/new" });
+        }}
+      />
     </div>
   );
 };

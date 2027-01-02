@@ -44,7 +44,9 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/shared/components/ui/tooltip";
-import { MoreVertical, ShoppingBag } from "lucide-react";
+import { MoreVertical, Plus, ShoppingBag } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { useTranslation } from "react-i18next";
 import { useOrders } from "../hooks/useOrders";
 import {
   Empty,
@@ -63,6 +65,7 @@ const statusFilters = [
 ] as const;
 
 export const OrdersPage = () => {
+  const { t } = useTranslation();
   const orders = useOrdersStore((state) => state.orders);
   const [selectedFilter, setSelectedFilter] = React.useState<
     (typeof statusFilters)[number]
@@ -101,8 +104,8 @@ export const OrdersPage = () => {
 
   const isOrderClosable = Boolean(
     selectedOrder &&
-      selectedOrder.paymentStatus === "paid" &&
-      selectedOrder.status === OrderStatus.DELIVERED,
+    selectedOrder.paymentStatus === "paid" &&
+    selectedOrder.status === OrderStatus.DELIVERED,
   );
 
   const onCloseOrder = (orderId: string) => {
@@ -119,11 +122,19 @@ export const OrdersPage = () => {
 
   return (
     <div className="flex min-h-svh flex-col gap-6 p-6 md:p-10">
-      <div>
-        <h1 className="text-2xl font-semibold">Pedidos</h1>
-        <p className="text-sm text-muted-foreground">
-          Revisa y gestiona los pedidos en tiempo real.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-semibold">Pedidos</h1>
+          <p className="text-sm text-muted-foreground">
+            Revisa y gestiona los pedidos en tiempo real.
+          </p>
+        </div>
+        <Button asChild>
+          <Link to="/app/orders/new">
+            <Plus data-icon="inline-start" />
+            {t("posWeb.newOrder")}
+          </Link>
+        </Button>
       </div>
       <div className="flex flex-wrap gap-2">
         {statusFilters.map((status) => (
@@ -242,26 +253,26 @@ export const OrdersPage = () => {
                   {selectedOrder.details
                     .filter((detail) => !detail.parentDetailId)
                     .map((detail) => (
-                    <div key={detail.id} className="flex flex-col gap-1">
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="font-medium">
-                          {detail.quantity}x {detail.product.name}
-                        </span>
-                        <span className="text-muted-foreground">
-                          {formatCurrency(detail.amount)}
-                        </span>
+                      <div key={detail.id} className="flex flex-col gap-1">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="font-medium">
+                            {detail.quantity}x {detail.product.name}
+                          </span>
+                          <span className="text-muted-foreground">
+                            {formatCurrency(detail.amount)}
+                          </span>
+                        </div>
+                        <OrderDetailCustomization
+                          detail={detail}
+                          order={selectedOrder}
+                        />
+                        {detail.description && (
+                          <span className="text-xs text-muted-foreground">
+                            Nota: {detail.description}
+                          </span>
+                        )}
                       </div>
-                      <OrderDetailCustomization
-                        detail={detail}
-                        order={selectedOrder}
-                      />
-                      {detail.description && (
-                        <span className="text-xs text-muted-foreground">
-                          Nota: {detail.description}
-                        </span>
-                      )}
-                    </div>
-                  ))}
+                    ))}
                 </div>
                 <div className="border-t pt-4 text-sm">
                   <div className="flex items-center justify-between">
