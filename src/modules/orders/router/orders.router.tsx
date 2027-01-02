@@ -6,6 +6,7 @@ import { AddItemsPage } from "../pages/add-items.page";
 import { OrderHistoryPage } from "../pages/order-history.page";
 import { AuthorizationCodesPage } from "../pages/authorization-codes.page";
 import { NewOrderPage } from "@/modules/pos/pages/new-order.page";
+import { UnprintedTicketsPage } from "@/modules/printing/pages/unprinted-tickets.page";
 
 export const ordersRoute = createRoute({
   getParentRoute: () => appRoute,
@@ -35,6 +36,12 @@ const authorizationCodesRoute = createRoute({
   component: AuthorizationCodesPage,
 });
 
+const unprintedRoute = createRoute({
+  getParentRoute: () => ordersRoute,
+  path: "unprinted",
+  component: UnprintedTicketsPage,
+});
+
 const orderRoute = createRoute({
   getParentRoute: () => ordersRoute,
   path: "$orderId",
@@ -60,5 +67,6 @@ export const ordersRouteTree = ordersRoute.addChildren([
   newOrderRoute,
   historyRoute,
   authorizationCodesRoute,
+  unprintedRoute,
   orderRoute.addChildren([orderIndexRoute, addItemsRoute]),
 ]);

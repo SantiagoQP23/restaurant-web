@@ -2755,5 +2755,16 @@
     "opened": "Opened",
     "closedAt": "Closed",
     "noSessions": "No registers in this period."
+  },
+  "printWeb": {
+    "hint": "The browser's print dialog will open. Pick your receipt printer.",
+    "paper": "Paper",
+    "nothingPending": "Nothing left to prepare.",
+    "thanks": "Thank you for your visit!",
+    "comandas": "Kitchen tickets",
+    "skipAll": "Skip all",
+    "printAll_one": "Print {{count}}",
+    "printAll_other": "Print {{count}}",
+    "preBill": "Print pre-bill"
   }
 }

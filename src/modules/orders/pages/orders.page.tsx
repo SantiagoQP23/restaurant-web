@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
+import { useUnprintedTickets } from "@/modules/printing/hooks/useTickets";
 import { useTranslation } from "react-i18next";
-import { History, Lock, Plus, ShoppingBag } from "lucide-react";
+import { History, Lock, Plus, ShoppingBag, Printer } from "lucide-react";
 import { Button } from "@/shared/components/ui/button";
 import { Chip } from "@/shared/components/ui/chip";
 import {
@@ -38,6 +39,7 @@ const FILTERS = [
 /** Open orders, live over the socket. A card opens the order's page. */
 export const OrdersPage = () => {
   const { t } = useTranslation();
+  const { tickets: unprinted } = useUnprintedTickets();
   const navigate = useNavigate();
   const isAdmin = useIsAdmin();
   const userId = useAuthStore((state) => state.user?.id);
@@ -77,6 +79,16 @@ export const OrdersPage = () => {
             <Button variant="outline" onClick={() => setClosing(true)}>
               <Lock data-icon="inline-start" />
               {t("orders.closePaid.button", { count: closeCount })}
+            </Button>
+          )}
+          {unprinted.length > 0 && (
+            <Button variant="outline" asChild>
+              <Link to="/app/orders/unprinted">
+                <Printer data-icon="inline-start" />
+                {t("orders.pendingStatus.unprinted", {
+                  count: unprinted.length,
+                })}
+              </Link>
             </Button>
           )}
           <Button variant="outline" asChild>

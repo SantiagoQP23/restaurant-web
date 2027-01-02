@@ -2755,5 +2755,16 @@
     "opened": "Apertura",
     "closedAt": "Cierre",
     "noSessions": "No hay cajas en este periodo."
+  },
+  "printWeb": {
+    "hint": "Se abrirá el cuadro de impresión del navegador. Elige tu impresora de tickets.",
+    "paper": "Papel",
+    "nothingPending": "No hay productos por preparar.",
+    "thanks": "¡Gracias por su visita!",
+    "comandas": "Comandas",
+    "skipAll": "Omitir todos",
+    "printAll_one": "Imprimir {{count}}",
+    "printAll_other": "Imprimir {{count}}",
+    "preBill": "Imprimir pre-cuenta"
   }
 }

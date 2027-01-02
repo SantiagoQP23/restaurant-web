@@ -7,6 +7,7 @@ import {
   Banknote,
   MoreHorizontal,
   Pencil,
+  Printer,
   Tag,
   Trash2,
 } from "lucide-react";
@@ -45,6 +46,8 @@ import type { TransactionStatus as IncomeStatus } from "@/modules/incomes/models
 import { useBill, useBillActions } from "../hooks/useBills";
 import { billStatus, billTitle } from "../models/bill-labels";
 import { PaymentDialog } from "../components/payment-dialog.component";
+import { PrintDialog } from "@/modules/printing/components/print-dialog.component";
+import { BillReceipt } from "@/modules/printing/components/receipts.component";
 import {
   DiscountDialog,
   EditBillItemsDialog,
@@ -57,6 +60,7 @@ type DialogName =
   | "discount"
   | "edit"
   | "delete"
+  | "print"
   | { removePayment: number }
   | null;
 
@@ -154,6 +158,10 @@ const BillBody = ({ bill }: { bill: Bill }) => {
               {t("appCommon.actions.edit")}
             </Button>
           )}
+          <Button variant="outline" onClick={() => setDialog("print")}>
+            <Printer data-icon="inline-start" />
+            {t("bills.print.printButton")}
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -315,11 +323,12 @@ const BillBody = ({ bill }: { bill: Bill }) => {
                         onClick={() => setTransactionId(payment.id)}
                       >
                         <div className="font-medium">
-                          {payment.paymentMethod?.name} ·{" "}
+                          {payment.paymentMethod?.name ?? payment.name} ·{" "}
                           {formatCurrency(Number(payment.amount))}
                         </div>
                         <div className="text-xs text-muted-foreground">
-                          {payment.account?.name} ·{" "}
+                          {payment.account?.name &&
+                            `${payment.account.name} · `}
                           {dayjs(payment.createdAt).format("HH:mm")}
                         </div>
                       </button>
@@ -349,6 +358,14 @@ const BillBody = ({ bill }: { bill: Bill }) => {
         </div>
       </div>
 
+      <PrintDialog
+        open={dialog === "print"}
+        title={t("bills.print.title")}
+        onClose={() => setDialog(null)}
+        onPrinted={() => setDialog(null)}
+      >
+        <BillReceipt bill={bill} />
+      </PrintDialog>
       <PaymentDialog
         bill={bill}
         open={dialog === "pay"}

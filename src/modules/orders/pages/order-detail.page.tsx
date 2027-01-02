@@ -14,6 +14,7 @@ import {
   Plus,
   Trash2,
   Truck,
+  Printer,
 } from "lucide-react";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
@@ -59,6 +60,12 @@ import { itemsToChangeType } from "@/modules/pos/models/items-to-change-type";
 import { useTables } from "@/modules/tables/hooks/useTables";
 import { useOrderDetail } from "../hooks/useOrderDetail";
 import { OrderBillsCard } from "@/modules/bills/components/order-bills.component";
+import { OrderTicketsCard } from "@/modules/printing/components/order-tickets.component";
+import { PrintDialog } from "@/modules/printing/components/print-dialog.component";
+import {
+  OrderComanda,
+  OrderReceipt,
+} from "@/modules/printing/components/receipts.component";
 import { useOrderActions } from "../hooks/useOrderActions";
 import { useOrdersStore } from "../store/orders.store";
 import {
@@ -146,7 +153,7 @@ const OrderDetailView = ({ order }: { order: Order }) => {
   const [editing, setEditing] = useState<OrderDetail | null>(null);
   const [removing, setRemoving] = useState<OrderDetail | null>(null);
   const [dialog, setDialog] = useState<
-    "edit" | "merge" | "delete" | "close" | null
+    "edit" | "merge" | "delete" | "close" | "comanda" | "receipt" | null
   >(null);
   const [mergeTarget, setMergeTarget] = useState<Order | null>(null);
   const [typeChange, setTypeChange] = useState<UpdateOrderDto | null>(null);
@@ -533,6 +540,14 @@ const OrderDetailView = ({ order }: { order: Order }) => {
                     })}
                   </DropdownMenuItem>
                 )}
+                <DropdownMenuItem onSelect={() => setDialog("comanda")}>
+                  <Printer />
+                  {t("orders.options.printComanda")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setDialog("receipt")}>
+                  <Printer />
+                  {t("printWeb.preBill")}
+                </DropdownMenuItem>
                 {hasOtherOpenOrders && (
                   <DropdownMenuItem onSelect={() => setDialog("merge")}>
                     <GitMerge />
@@ -720,9 +735,26 @@ const OrderDetailView = ({ order }: { order: Order }) => {
             </CardContent>
           </Card>
           <OrderBillsCard order={order} />
+          <OrderTicketsCard order={order} />
         </aside>
       </div>
 
+      <PrintDialog
+        open={dialog === "comanda"}
+        title={t("orders.options.printComanda")}
+        onClose={() => setDialog(null)}
+        onPrinted={() => setDialog(null)}
+      >
+        <OrderComanda order={order} />
+      </PrintDialog>
+      <PrintDialog
+        open={dialog === "receipt"}
+        title={t("printWeb.preBill")}
+        onClose={() => setDialog(null)}
+        onPrinted={() => setDialog(null)}
+      >
+        <OrderReceipt order={order} />
+      </PrintDialog>
       <EditLineDialog
         orderId={order.id}
         detail={editing}
