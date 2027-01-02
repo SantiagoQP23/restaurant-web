@@ -1,7 +1,6 @@
 import { appRoute } from "@/app/router/router.config";
-import { createRoute } from "@tanstack/react-router";
+import { createRoute, redirect } from "@tanstack/react-router";
 import { HomePage } from "../pages/home.page";
-import { ProductsReportsPage } from "../pages/products-reports.page";
 
 export const homeRoute = createRoute({
   getParentRoute: () => appRoute,
@@ -9,8 +8,11 @@ export const homeRoute = createRoute({
   component: HomePage,
 });
 
+/** Old best-sellers page; it now lives in Reportes > Productos. */
 export const productsReportsRoute = createRoute({
   getParentRoute: () => appRoute,
   path: "home/products-reports",
-  component: ProductsReportsPage,
+  beforeLoad: () => {
+    throw redirect({ to: "/app/reports" });
+  },
 });
