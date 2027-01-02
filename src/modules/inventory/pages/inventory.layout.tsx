@@ -5,6 +5,7 @@ import { cn } from "@/shared/lib/utils";
 const TABS = [
   { to: "/app/inventory/items", label: "inventory.tabs.inventory" },
   { to: "/app/inventory/purchases", label: "inventory.tabs.purchases" },
+  { to: "/app/inventory/counts", label: "inventory.tabs.counts" },
   { to: "/app/inventory/movements", label: "inventoryWeb.tabs.movements" },
 ] as const;
 
