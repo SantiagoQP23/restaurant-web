@@ -6,12 +6,20 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const formatCurrency = (value: number) =>
-  new Intl.NumberFormat("es-EC", {
-    style: "currency",
-    currency: "USD",
-    minimumFractionDigits: 2,
-  }).format(value);
+/**
+ * Same output as the app's formatCurrency (core/i18n/utils.ts): "$" and
+ * thousands grouped with commas, e.g. "$1,234.50". Kept identical so a
+ * report reads the same on the phone and on the web.
+ */
+export const formatCurrency = (amount: number | string | null | undefined) => {
+  const value = Number(amount);
+  const safe = Number.isFinite(value) ? value : 0;
+  const fixed = Math.abs(safe).toFixed(2);
+  const [integer, decimals] = fixed.split(".");
+  const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  const sign = safe < 0 && fixed !== "0.00" ? "-" : "";
+  return `${sign}$${grouped}.${decimals}`;
+};
 
 export function formatStringDate(
   dateString: string,
