@@ -6,6 +6,8 @@ import {
   Home,
   ShoppingBag,
   Soup,
+  Receipt,
+  Vault,
   Table2,
   Users,
   UtensilsCrossed,
@@ -37,12 +39,15 @@ import { useContext } from "react";
 import { SocketContext } from "../context/SocketContext";
 import { Badge } from "@/shared/components/ui/badge";
 import { useIsAdmin } from "@/modules/auth/hooks/useIsAdmin";
+import { useCashRoles } from "@/modules/cash-register/hooks/useCashSessions";
 
 const navigation = [
   { label: "Inicio", icon: Home, to: "/app/home" },
   { label: "Pedidos", icon: ShoppingBag, to: "/app/orders" },
   { label: "Producción", icon: Soup, to: "/app/production" },
   { label: "Mesas", icon: Table2, to: "/app/tables" },
+  { label: "Ventas", icon: Receipt, to: "/app/sales" },
+  { label: "Caja", icon: Vault, to: "/app/cash", cashOnly: true },
   { label: "Menú", icon: UtensilsCrossed, to: "/app/menu" },
   { label: "Inventario", icon: Package, to: "/app/inventory" },
   { label: "Ingresos", icon: HandCoins, to: "/app/incomes" },
@@ -68,6 +73,7 @@ export const AppLayout = () => {
   const status = useAuthStore((state) => state.status);
   const online = useContext(SocketContext).online;
   const isAdmin = useIsAdmin();
+  const { canRunRegisters } = useCashRoles();
 
   useActiveOrders();
 
@@ -106,6 +112,7 @@ export const AppLayout = () => {
               <SidebarMenu>
                 {navigation
                   .filter((item) => isAdmin || !item.adminOnly)
+                  .filter((item) => !item.cashOnly || canRunRegisters)
                   .map((item) => (
                     <SidebarMenuItem key={item.label}>
                       <SidebarMenuButton
