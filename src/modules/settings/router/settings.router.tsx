@@ -4,7 +4,7 @@ import { SettingsLayout } from "../layout/settings.layout";
 import { RestaurantSettingsPage } from "../pages/restaurant-settings.page";
 import { ProductsPage } from "@/modules/setup/pages/products.page";
 import { PaymentMethodsPage } from "@/modules/setup/pages/payment-methods.page";
-import { TablesSettings } from "../views/tables-settings.view";
+import { TablesSettingsPage } from "@/modules/tables/pages/tables-settings.page";
 import { PrintersPage } from "../pages/printers.page";
 import { ProductionAreasPage } from "../pages/production-areas.page";
 import { OtherSettingsPage } from "../pages/other-settings.page";
@@ -42,7 +42,7 @@ const productsRoute = createRoute({
 const tablesRoute = createRoute({
   getParentRoute: () => settingsRoute,
   path: "tables",
-  component: TablesSettings,
+  component: TablesSettingsPage,
 });
 
 const printersRoute = createRoute({
@@ -63,7 +63,7 @@ const otherSettings = createRoute({
   component: OtherSettingsPage,
 });
 
-settingsRoute.addChildren([
+export const settingsRouteTree = settingsRoute.addChildren([
   settingsIndexRoute,
   restaurantRoute,
   productionAreasRoute,
