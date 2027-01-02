@@ -3,7 +3,8 @@
     "admin": "Admin",
     "cook": "Cook",
     "waiter": "Waiter",
-    "cashier": "Cashier"
+    "cashier": "Cashier",
+    "owner": "Owner"
   },
   "orderTypes": {
     "TAKE_AWAY": "Take away",
@@ -340,5 +341,183 @@
   "orderDetail": {
     "without": "No",
     "inCombo": "In combo: {{name}}"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "exportCsv": "Export CSV",
+    "next": "Next",
+    "previous": "Previous",
+    "pageOf": "Page {{page}} of {{pages}}"
+  },
+  "dateRange": {
+    "today": "Today",
+    "weekToDate": "This week",
+    "monthToDate": "This month",
+    "yearToDate": "This year",
+    "custom": "Custom",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "apply": "Apply"
+  },
+  "dashboard": {
+    "title": "Analytics",
+    "myStats": "My stats",
+    "onlyMine": "Only me",
+    "ordersQuantity": "Orders",
+    "ordersAmount": "Orders total",
+    "averageOrderAmount": "Average per order",
+    "salesQuantity": "Sales",
+    "totalSales": "Sales total"
+  },
+  "reports": {
+    "title": "Reports",
+    "tabs": {
+      "staff": "Staff",
+      "methods": "Payment methods",
+      "bills": "Bills",
+      "products": "Products"
+    },
+    "bestSelling": {
+      "products": "Best-selling products",
+      "categories": "Best-selling categories",
+      "productsEmpty": "No products sold in this period",
+      "categoriesEmpty": "No categories sold in this period",
+      "unitsSold_one": "{{count}} sold",
+      "unitsSold_other": "{{count}} sold",
+      "noData": "No data in this period"
+    },
+    "salesByArea": {
+      "title": "Sales by production area",
+      "noArea": "No area"
+    },
+    "staff": {
+      "person": "Person",
+      "role": "Role",
+      "orders": "Orders",
+      "amount": "Billed",
+      "collected": "Collected",
+      "bills": "Bills",
+      "average": "Average",
+      "empty": "No one has sales in this period"
+    },
+    "methods": {
+      "method": "Method",
+      "transactions": "Transactions",
+      "gross": "Gross",
+      "commission": "Commission",
+      "income": "Income",
+      "share": "% of total",
+      "account": "Account",
+      "accounts": "Destination accounts",
+      "pending": "Pending",
+      "empty": "No payments in this period"
+    },
+    "bills": {
+      "bill": "Bill",
+      "billNumber": "Bill #{{num}}",
+      "directSale": "Direct sale",
+      "orderAtTable": "Order #{{num}} · {{table}}",
+      "order": "Order #{{num}}",
+      "person": "Person",
+      "status": "Status",
+      "statuses": {
+        "open": "Open",
+        "partially_paid": "Partly paid",
+        "paid": "Paid"
+      },
+      "date": "Date",
+      "total": "Total",
+      "origin": "Origin",
+      "totalSales": "Total sold",
+      "paid": "Paid",
+      "unpaid": "To collect",
+      "count_one": "{{count}} bill",
+      "count_other": "{{count}} bills",
+      "filters": {
+        "all": "All",
+        "paid": "Paid",
+        "unpaid": "To collect",
+        "everyone": "Everyone"
+      },
+      "empty": "No bills in this period"
+    },
+    "products": {
+      "product": "Product",
+      "variant": "Variant",
+      "category": "Category",
+      "price": "Price",
+      "sold": "Sold",
+      "amount": "Amount"
+    }
+  },
+  "incomes": {
+    "title": "Incomes",
+    "totalAmount": "Total billed",
+    "totalIncome": "Total collected",
+    "show": "Show total",
+    "hide": "Hide total",
+    "cardCommission": "Card commission (gross − commission)",
+    "accounts": "Accounts",
+    "byPerson": "By person",
+    "collected": "Collected",
+    "ofBilled": "of {{amount}} billed",
+    "pendingCount_one": "{{count}} pending",
+    "pendingCount_other": "{{count}} pending",
+    "transactions": "Payments received",
+    "empty": "No payments in this period",
+    "count_one": "{{count}} payment",
+    "count_other": "{{count}} payments",
+    "filters": {
+      "all": "all"
+    },
+    "columns": {
+      "date": "Date",
+      "concept": "Concept",
+      "method": "Method",
+      "account": "Account",
+      "person": "Person",
+      "status": "Status",
+      "amount": "Amount"
+    },
+    "status": {
+      "PENDING_PROOF": "Proof missing",
+      "PENDING_APPROVAL": "To approve",
+      "COMPLETED": "Completed",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled"
+    },
+    "proofStatus": {
+      "PENDING": "To review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "detail": {
+      "title": "Payment #{{num}}",
+      "withdrawal": "Withdrawal #{{num}}",
+      "deposit": "Cash deposit #{{num}}",
+      "loading": "Loading…",
+      "gross": "Charged to customer",
+      "commission": "Commission ({{percent}}%)",
+      "net": "Net received",
+      "method": "Payment method",
+      "account": "Account",
+      "bill": "Order bill",
+      "reference": "Reference",
+      "sender": "Sender",
+      "cashReceived": "Cash received",
+      "change": "Change",
+      "createdBy": "Recorded by",
+      "approvedBy": "Approved by",
+      "note": "Note",
+      "proofs": "Proofs",
+      "proofAlt": "Payment proof",
+      "uploadProof": "Upload proof",
+      "uploading": "Uploading…",
+      "uploadError": "Could not upload the proof",
+      "approve": "Approve",
+      "reject": "Reject",
+      "rejectTitle": "Reject payment",
+      "rejectReason": "Reason"
+    }
   }
 }

@@ -3,7 +3,8 @@
     "admin": "Administrador",
     "cook": "Cocinero",
     "waiter": "Mesero",
-    "cashier": "Cajero"
+    "cashier": "Cajero",
+    "owner": "Propietario"
   },
   "orderTypes": {
     "TAKE_AWAY": "Para llevar",
@@ -340,5 +341,183 @@
   "orderDetail": {
     "without": "Sin",
     "inCombo": "En combo: {{name}}"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "exportCsv": "Exportar CSV",
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "pageOf": "Página {{page}} de {{pages}}"
+  },
+  "dateRange": {
+    "today": "Hoy",
+    "weekToDate": "Esta semana",
+    "monthToDate": "Este mes",
+    "yearToDate": "Este año",
+    "custom": "Personalizado",
+    "startDate": "Fecha inicio",
+    "endDate": "Fecha fin",
+    "apply": "Aplicar"
+  },
+  "dashboard": {
+    "title": "Análisis",
+    "myStats": "Mis estadísticas",
+    "onlyMine": "Solo yo",
+    "ordersQuantity": "Pedidos",
+    "ordersAmount": "Total pedidos",
+    "averageOrderAmount": "Promedio por pedido",
+    "salesQuantity": "Ventas",
+    "totalSales": "Total ventas"
+  },
+  "reports": {
+    "title": "Reportes",
+    "tabs": {
+      "staff": "Personal",
+      "methods": "Métodos de pago",
+      "bills": "Cuentas",
+      "products": "Productos"
+    },
+    "bestSelling": {
+      "products": "Productos más vendidos",
+      "categories": "Categorías más vendidas",
+      "productsEmpty": "Sin productos vendidos en este periodo",
+      "categoriesEmpty": "Sin categorías vendidas en este periodo",
+      "unitsSold_one": "{{count}} vendido",
+      "unitsSold_other": "{{count}} vendidos",
+      "noData": "Sin datos en este periodo"
+    },
+    "salesByArea": {
+      "title": "Ventas por área de producción",
+      "noArea": "Sin área"
+    },
+    "staff": {
+      "person": "Persona",
+      "role": "Rol",
+      "orders": "Pedidos",
+      "amount": "Facturado",
+      "collected": "Cobrado",
+      "bills": "Cuentas",
+      "average": "Promedio",
+      "empty": "Nadie tiene ventas en este periodo"
+    },
+    "methods": {
+      "method": "Método",
+      "transactions": "Transacciones",
+      "gross": "Bruto",
+      "commission": "Comisión",
+      "income": "Ingreso",
+      "share": "% del total",
+      "account": "Cuenta",
+      "accounts": "Cuentas de destino",
+      "pending": "Pendientes",
+      "empty": "Sin pagos en este periodo"
+    },
+    "bills": {
+      "bill": "Cuenta",
+      "billNumber": "Cuenta #{{num}}",
+      "directSale": "Venta directa",
+      "orderAtTable": "Pedido #{{num}} · {{table}}",
+      "order": "Pedido #{{num}}",
+      "person": "Persona",
+      "status": "Estado",
+      "statuses": {
+        "open": "Abierta",
+        "partially_paid": "Pago parcial",
+        "paid": "Pagada"
+      },
+      "date": "Fecha",
+      "total": "Total",
+      "origin": "Origen",
+      "totalSales": "Total vendido",
+      "paid": "Pagadas",
+      "unpaid": "Por cobrar",
+      "count_one": "{{count}} cuenta",
+      "count_other": "{{count}} cuentas",
+      "filters": {
+        "all": "Todas",
+        "paid": "Pagadas",
+        "unpaid": "Por cobrar",
+        "everyone": "Todos"
+      },
+      "empty": "Sin cuentas en este periodo"
+    },
+    "products": {
+      "product": "Producto",
+      "variant": "Variante",
+      "category": "Categoría",
+      "price": "Precio",
+      "sold": "Vendidos",
+      "amount": "Monto"
+    }
+  },
+  "incomes": {
+    "title": "Ingresos",
+    "totalAmount": "Total facturado",
+    "totalIncome": "Total cobrado",
+    "show": "Mostrar total",
+    "hide": "Ocultar total",
+    "cardCommission": "Comisión de tarjeta (bruto − comisión)",
+    "accounts": "Cuentas",
+    "byPerson": "Por persona",
+    "collected": "Cobrado",
+    "ofBilled": "de {{amount}} facturado",
+    "pendingCount_one": "{{count}} pendiente",
+    "pendingCount_other": "{{count}} pendientes",
+    "transactions": "Pagos recibidos",
+    "empty": "Sin pagos en este periodo",
+    "count_one": "{{count}} pago",
+    "count_other": "{{count}} pagos",
+    "filters": {
+      "all": "todos"
+    },
+    "columns": {
+      "date": "Fecha",
+      "concept": "Concepto",
+      "method": "Método",
+      "account": "Cuenta",
+      "person": "Persona",
+      "status": "Estado",
+      "amount": "Monto"
+    },
+    "status": {
+      "PENDING_PROOF": "Falta comprobante",
+      "PENDING_APPROVAL": "Por aprobar",
+      "COMPLETED": "Completado",
+      "REJECTED": "Rechazado",
+      "CANCELLED": "Anulado"
+    },
+    "proofStatus": {
+      "PENDING": "Por revisar",
+      "APPROVED": "Aprobado",
+      "REJECTED": "Rechazado"
+    },
+    "detail": {
+      "title": "Pago #{{num}}",
+      "withdrawal": "Retiro #{{num}}",
+      "deposit": "Ingreso de efectivo #{{num}}",
+      "loading": "Cargando…",
+      "gross": "Cobrado al cliente",
+      "commission": "Comisión ({{percent}}%)",
+      "net": "Neto recibido",
+      "method": "Método de pago",
+      "account": "Cuenta",
+      "bill": "Cuenta del pedido",
+      "reference": "Referencia",
+      "sender": "Titular",
+      "cashReceived": "Efectivo recibido",
+      "change": "Cambio",
+      "createdBy": "Registrado por",
+      "approvedBy": "Aprobado por",
+      "note": "Nota",
+      "proofs": "Comprobantes",
+      "proofAlt": "Comprobante de pago",
+      "uploadProof": "Subir comprobante",
+      "uploading": "Subiendo…",
+      "uploadError": "No se pudo subir el comprobante",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "rejectTitle": "Rechazar pago",
+      "rejectReason": "Motivo"
+    }
   }
 }

@@ -37,6 +37,8 @@ import { menuRoute } from "@/modules/menu/router/menu.router";
 import { AppLayout } from "@/shared/layout/app.layout";
 import { useAuthStore } from "@/modules/auth/store/auth.store";
 import { usersRoute } from "@/modules/users/router/users.router";
+import { reportsRoute } from "@/modules/reports/router/reports.router";
+import { incomesRoute } from "@/modules/incomes/router/incomes.router";
 import {
   homeRoute,
   productsReportsRoute,
@@ -102,6 +104,8 @@ const routeTree = rootRoute.addChildren([
   appRoute.addChildren([
     homeRoute,
     productsReportsRoute,
+    reportsRoute,
+    incomesRoute,
     ordersRoute,
     productionRoute,
     menuRoute,
