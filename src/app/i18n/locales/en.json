@@ -2724,12 +2724,29 @@
     "createError": "Could not create the order",
     "offline": "Offline: the order can be created once the connection is back.",
     "newOrder": "New order",
-    "partiallyPaid": "Partly paid"
+    "partiallyPaid": "Partly paid",
+    "saleCreated": "Sale #{{number}} created"
   },
   "ordersWeb": {
     "history": "History",
     "subtitle": "Review and manage orders in real time.",
     "count_one": "{{count}} order",
     "count_other": "{{count}} orders"
+  },
+  "billsWeb": {
+    "needsOwnRegister": "Open your own register to take cash: the open registers belong to other people.",
+    "noPayments": "No payments yet.",
+    "offline": "Offline: you can charge once the connection is back.",
+    "owner": "Served by",
+    "registersClosed": "The register is closed; the payment goes to the chosen account.",
+    "removePayment": "Remove payment",
+    "removePaymentTitle": "Remove this payment?",
+    "removePaymentMessage": "The amount goes back to due on the bill. This can't be undone.",
+    "sales": "Sales",
+    "salesSubtitle": "Order bills and direct sales for the period.",
+    "totalSales": "Total sold",
+    "amountRequired": "Enter an amount greater than zero",
+    "amountExceeds": "The amount can't be more than {{amount}}",
+    "proofUploadError": "The payment was saved, but the proof couldn't be uploaded. Upload it from Incomes."
   }
 }

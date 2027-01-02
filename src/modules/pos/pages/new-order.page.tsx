@@ -1,4 +1,4 @@
-import { useContext, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "@tanstack/react-router";
 import { toast } from "sonner";
@@ -31,6 +31,9 @@ import { useNewOrderStore } from "../store/new-order.store";
 import { usePosMenu, usePosSettings } from "../hooks/usePosMenu";
 import { useMenuCart } from "../hooks/useMenuCart";
 import { useCreateOrder } from "../hooks/useCreateOrder";
+import { useBillActions } from "@/modules/bills/hooks/useBills";
+import { lineCustomization } from "@/core/menu/models/customization.model";
+import { toComboPayload } from "@/core/menu/models/combo.model";
 import { MenuBrowser } from "../components/menu-browser.component";
 import { ProductDialog } from "../components/product-dialog.component";
 import { ComboDialog } from "../components/combo-dialog.component";
@@ -42,9 +45,15 @@ import {
 
 /**
  * Nuevo pedido (counter POS): the menu on the left and the order being built
- * on the right, kept as a draft in the browser until it's created.
+ * on the right, kept as a draft in the browser until it's created. With
+ * mode "sale" it builds a direct sale (no table, type or people) instead.
  */
-export const NewOrderPage = () => {
+export const NewOrderPage = ({
+  mode = "order",
+}: {
+  mode?: "order" | "sale";
+}) => {
+  const isSale = mode === "sale";
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { online } = useContext(SocketContext);
@@ -55,6 +64,7 @@ export const NewOrderPage = () => {
   const orders = useOrdersStore((state) => state.orders);
   const addOrder = useOrdersStore((state) => state.addOrder);
   const createOrder = useCreateOrder();
+  const { createSale } = useBillActions();
   const [open, setOpen] = useState<{
     product: Product;
     line: NewOrderDetail | null;
@@ -65,9 +75,13 @@ export const NewOrderPage = () => {
   } | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
 
-  // This page only builds orders; the sale draft comes with direct sales.
+  // The cart adds to the draft that's showing, so show this page's one.
+  useEffect(() => {
+    const state = useNewOrderStore.getState();
+    if (state.cartType !== mode) state.openDraft(mode);
+  }, [mode]);
   const details =
-    draft.cartType === "order" ? draft.details : draft.parked.details;
+    draft.cartType === mode ? draft.details : draft.parked.details;
   const target: CartTarget = {
     kind: "cart",
     details,
@@ -106,7 +120,38 @@ export const NewOrderPage = () => {
     setTypeChange({ type, table });
   };
 
+  const submitSale = () => {
+    if (draft.cartType !== "sale") draft.openDraft("sale");
+    const state = useNewOrderStore.getState();
+    createSale.mutate(
+      {
+        idempotencyKey: state.idempotencyKey,
+        details: state.details.map((line) => ({
+          productId: line.product.id,
+          quantity: line.quantity,
+          price: line.price ?? line.productOption.price,
+          productOptionId: line.productOption.id,
+          customization: lineCustomization(line),
+          ...(line.combo && { combo: toComboPayload(line.combo) }),
+        })),
+      },
+      {
+        onSuccess: (resp) => {
+          draft.reset("sale");
+          toast.success(t("posWeb.saleCreated", { number: resp.data?.num }));
+          if (resp.data)
+            navigate({
+              to: "/app/bills/$billId",
+              params: { billId: String(resp.data.id) },
+            });
+          else navigate({ to: "/app/sales" });
+        },
+      },
+    );
+  };
+
   const submit = () => {
+    if (isSale) return submitSale();
     if (draft.cartType !== "order") draft.openDraft("order");
     const state = useNewOrderStore.getState();
     if (state.orderType === OrderType.IN_PLACE && !state.table)
@@ -127,18 +172,22 @@ export const NewOrderPage = () => {
   const opened = open?.product ?? null;
 
   return (
-    <div className="grid h-svh grid-rows-[auto_1fr] overflow-hidden">
+    <div className="-m-4 grid h-[calc(100svh-3.5rem)] grid-rows-[auto_1fr] overflow-hidden">
       <header className="flex items-center gap-3 border-b px-4 py-3">
         <Button
           variant="ghost"
           size="icon-sm"
           aria-label={t("appCommon.actions.back")}
-          onClick={() => navigate({ to: "/app/orders" })}
+          onClick={() =>
+            navigate({ to: isSale ? "/app/sales" : "/app/orders" })
+          }
         >
           <ArrowLeft />
         </Button>
-        <h1 className="text-lg font-semibold">{t("orders.newOrder.title")}</h1>
-        {draft.table && draft.orderType === OrderType.IN_PLACE && (
+        <h1 className="text-lg font-semibold">
+          {isSale ? t("bills.list.newSale") : t("orders.newOrder.title")}
+        </h1>
+        {!isSale && draft.table && draft.orderType === OrderType.IN_PLACE && (
           <span className="text-muted-foreground">
             · {t("tables.card.table", { name: draft.table.name })}
           </span>
@@ -188,7 +237,7 @@ export const NewOrderPage = () => {
                   <CartLine
                     key={line.id}
                     line={line}
-                    showType={draft.orderType === OrderType.IN_PLACE}
+                    showType={!isSale && draft.orderType === OrderType.IN_PLACE}
                     onQuantity={(quantity) =>
                       quantity < 1
                         ? draft.removeDetail(line)
@@ -200,7 +249,7 @@ export const NewOrderPage = () => {
                 ))}
               </div>
             )}
-            <div className="border-t py-4">
+            <div className={isSale ? "hidden" : "border-t py-4"}>
               <OrderPlaceFields
                 orderType={draft.orderType}
                 tableId={draft.table?.id ?? null}
@@ -230,11 +279,14 @@ export const NewOrderPage = () => {
             <Button
               size="lg"
               disabled={
-                details.length === 0 || createOrder.isLoading || !online
+                details.length === 0 ||
+                createOrder.isLoading ||
+                createSale.isLoading ||
+                !online
               }
               onClick={submit}
             >
-              {t("menu.cart.createOrder")}
+              {isSale ? t("menu.cart.createSale") : t("menu.cart.createOrder")}
             </Button>
             {!online && (
               <p className="text-center text-xs text-muted-foreground">
@@ -301,7 +353,7 @@ export const NewOrderPage = () => {
             </AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
-              onClick={() => draft.reset("order")}
+              onClick={() => draft.reset(mode)}
             >
               {t("orders.draft.clear")}
             </AlertDialogAction>
@@ -311,3 +363,6 @@ export const NewOrderPage = () => {
     </div>
   );
 };
+
+/** Nueva venta: the same POS, building a direct sale. */
+export const NewSalePage = () => <NewOrderPage mode="sale" />;

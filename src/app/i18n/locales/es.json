@@ -2724,12 +2724,29 @@
     "createError": "No se pudo crear el pedido",
     "offline": "Sin conexión: el pedido se podrá crear cuando vuelva.",
     "newOrder": "Nuevo pedido",
-    "partiallyPaid": "Pago parcial"
+    "partiallyPaid": "Pago parcial",
+    "saleCreated": "Venta #{{number}} creada"
   },
   "ordersWeb": {
     "history": "Historial",
     "subtitle": "Revisa y gestiona los pedidos en tiempo real.",
     "count_one": "{{count}} pedido",
     "count_other": "{{count}} pedidos"
+  },
+  "billsWeb": {
+    "needsOwnRegister": "Abre tu propia caja para cobrar en efectivo: las cajas abiertas son de otras personas.",
+    "noPayments": "Aún no hay pagos.",
+    "offline": "Sin conexión: se podrá cobrar cuando vuelva.",
+    "owner": "Atendió",
+    "registersClosed": "La caja está cerrada; el cobro irá a la cuenta elegida.",
+    "removePayment": "Quitar pago",
+    "removePaymentTitle": "¿Quitar este pago?",
+    "removePaymentMessage": "El monto vuelve a quedar por cobrar en la cuenta. Esta acción no se puede deshacer.",
+    "sales": "Ventas",
+    "salesSubtitle": "Cuentas de pedidos y ventas directas del periodo.",
+    "totalSales": "Total vendido",
+    "amountRequired": "Ingresa un monto mayor a cero",
+    "amountExceeds": "El monto no puede ser mayor a {{amount}}",
+    "proofUploadError": "El pago se registró, pero no se pudo subir el comprobante. Súbelo desde Ingresos."
   }
 }

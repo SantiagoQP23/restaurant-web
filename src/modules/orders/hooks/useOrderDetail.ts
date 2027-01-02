@@ -27,6 +27,7 @@ export const useOrderDetail = (id: string) => {
   const query = useQuery({
     queryKey: orderKeys.one(id),
     queryFn: () => fetchOrder(id),
+    enabled: !!id,
   });
   useInvalidateOnSyncEvents(["order", "bill"], [orderKeys.one(id)]);
   // The live copy wins while the order is open: it follows every change.

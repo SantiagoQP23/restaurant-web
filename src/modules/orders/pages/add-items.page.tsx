@@ -155,7 +155,7 @@ export const AddItemsPage = () => {
     );
 
   return (
-    <div className="grid h-svh grid-rows-[auto_1fr] overflow-hidden">
+    <div className="-m-4 grid h-[calc(100svh-3.5rem)] grid-rows-[auto_1fr] overflow-hidden">
       <header className="flex flex-wrap items-center gap-3 border-b px-4 py-3">
         <Button
           variant="ghost"

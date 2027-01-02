@@ -58,6 +58,7 @@ import { ChangeItemsTypeDialog } from "@/modules/pos/components/cart-panel.compo
 import { itemsToChangeType } from "@/modules/pos/models/items-to-change-type";
 import { useTables } from "@/modules/tables/hooks/useTables";
 import { useOrderDetail } from "../hooks/useOrderDetail";
+import { OrderBillsCard } from "@/modules/bills/components/order-bills.component";
 import { useOrderActions } from "../hooks/useOrderActions";
 import { useOrdersStore } from "../store/orders.store";
 import {
@@ -718,6 +719,7 @@ const OrderDetailView = ({ order }: { order: Order }) => {
               )}
             </CardContent>
           </Card>
+          <OrderBillsCard order={order} />
         </aside>
       </div>
 
