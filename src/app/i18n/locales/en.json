@@ -2723,6 +2723,13 @@
     "clickToRemove": "Click to remove",
     "createError": "Could not create the order",
     "offline": "Offline: the order can be created once the connection is back.",
-    "newOrder": "New order"
+    "newOrder": "New order",
+    "partiallyPaid": "Partly paid"
+  },
+  "ordersWeb": {
+    "history": "History",
+    "subtitle": "Review and manage orders in real time.",
+    "count_one": "{{count}} order",
+    "count_other": "{{count}} orders"
   }
 }

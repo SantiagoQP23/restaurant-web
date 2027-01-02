@@ -25,7 +25,7 @@ type Props = {
   onClick?: () => void;
 };
 
-export const statusBadgeVariant = (status: OrderStatus): BadgeVariant => {
+const statusBadgeVariant = (status: OrderStatus): BadgeVariant => {
   switch (status) {
     case OrderStatus.PENDING:
       return "warning";
@@ -38,7 +38,7 @@ export const statusBadgeVariant = (status: OrderStatus): BadgeVariant => {
   }
 };
 
-export const statusLabel = (status: OrderStatus) => {
+const statusLabel = (status: OrderStatus) => {
   switch (status) {
     case OrderStatus.PENDING:
       return OrderStatusSpanish.PENDING;
@@ -73,10 +73,7 @@ export const OrderCard = ({ order, isSelected, onClick }: Props) => {
   return (
     <Card
       size="sm"
-      className={cn(
-        "cursor-pointer",
-        isSelected && "border-primary",
-      )}
+      className={cn("cursor-pointer", isSelected && "border-primary")}
       onClick={onClick}
     >
       <CardHeader className="gap-2">

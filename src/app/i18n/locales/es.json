@@ -2723,6 +2723,13 @@
     "clickToRemove": "Haz clic para quitar",
     "createError": "No se pudo crear el pedido",
     "offline": "Sin conexión: el pedido se podrá crear cuando vuelva.",
-    "newOrder": "Nuevo pedido"
+    "newOrder": "Nuevo pedido",
+    "partiallyPaid": "Pago parcial"
+  },
+  "ordersWeb": {
+    "history": "Historial",
+    "subtitle": "Revisa y gestiona los pedidos en tiempo real.",
+    "count_one": "{{count}} pedido",
+    "count_other": "{{count}} pedidos"
   }
 }
