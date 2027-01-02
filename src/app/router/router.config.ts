@@ -35,6 +35,7 @@ import {
   billsRouteTree,
   salesRouteTree,
 } from "@/modules/bills/router/bills.router";
+import { cashRouteTree } from "@/modules/cash-register/router/cash-register.router";
 import { settingsRouteTree } from "@/modules/settings/router/settings.router";
 import { tablesRoute } from "@/modules/tables/router/tables.router";
 import { menuRoute } from "@/modules/menu/router/menu.router";
@@ -115,6 +116,7 @@ const routeTree = rootRoute.addChildren([
     ordersRouteTree,
     billsRouteTree,
     salesRouteTree,
+    cashRouteTree,
     productionRoute,
     menuRoute,
     settingsRouteTree,

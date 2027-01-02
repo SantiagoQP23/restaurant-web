@@ -2748,5 +2748,12 @@
     "amountRequired": "Enter an amount greater than zero",
     "amountExceeds": "The amount can't be more than {{amount}}",
     "proofUploadError": "The payment was saved, but the proof couldn't be uploaded. Upload it from Incomes."
+  },
+  "cashWeb": {
+    "viewRegister": "View register",
+    "notFound": "Register not found.",
+    "opened": "Opened",
+    "closedAt": "Closed",
+    "noSessions": "No registers in this period."
   }
 }

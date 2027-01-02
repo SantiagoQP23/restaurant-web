@@ -2748,5 +2748,12 @@
     "amountRequired": "Ingresa un monto mayor a cero",
     "amountExceeds": "El monto no puede ser mayor a {{amount}}",
     "proofUploadError": "El pago se registró, pero no se pudo subir el comprobante. Súbelo desde Ingresos."
+  },
+  "cashWeb": {
+    "viewRegister": "Ver caja",
+    "notFound": "No se encontró la caja.",
+    "opened": "Apertura",
+    "closedAt": "Cierre",
+    "noSessions": "No hay cajas en este periodo."
   }
 }
