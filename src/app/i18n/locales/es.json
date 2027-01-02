@@ -1222,6 +1222,11 @@
     "yesterday": "Ayer",
     "movementType": "Tipo de movimiento",
     "allMovements": "Todos los movimientos",
-    "latestMovements": "Los últimos 200 movimientos del restaurante."
+    "latestMovements": "Los últimos 200 movimientos del restaurante.",
+    "copied": "Lista copiada",
+    "copyList": "Copiar lista",
+    "editLine": "Editar línea",
+    "purchaseEditHint": "Al cambiar o quitar una línea, el stock se ajusta solo.",
+    "selectItemsHint": "Haz clic en un artículo para agregarlo a la compra."
   }
 }

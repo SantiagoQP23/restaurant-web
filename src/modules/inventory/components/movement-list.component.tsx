@@ -51,8 +51,8 @@ export const MovementList = ({
               // The backend sends some types as absolute amounts; before/after
               // always say which way stock moved.
               const delta =
-                Number(movement.quantityAfter) - Number(movement.quantityBefore) ||
-                Number(movement.quantity);
+                Number(movement.quantityAfter) -
+                  Number(movement.quantityBefore) || Number(movement.quantity);
               const itemUnit = unit ?? movement.inventoryItem?.unit ?? "";
               const creator = getMovementCreatorName(movement);
               return (

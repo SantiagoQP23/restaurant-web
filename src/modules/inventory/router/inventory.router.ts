@@ -3,6 +3,8 @@ import { appRoute } from "@/app/router/router.config";
 import { InventoryLayout } from "../pages/inventory.layout";
 import { InventoryItemsPage } from "../pages/items.page";
 import { InventoryMovementsPage } from "../pages/movements.page";
+import { InventoryPurchasesPage } from "../pages/purchases.page";
+import { NewPurchasePage } from "../pages/new-purchase.page";
 
 export const inventoryRoute = createRoute({
   getParentRoute: () => appRoute,
@@ -30,8 +32,22 @@ const inventoryMovementsRoute = createRoute({
   component: InventoryMovementsPage,
 });
 
+const inventoryPurchasesRoute = createRoute({
+  getParentRoute: () => inventoryRoute,
+  path: "purchases",
+  component: InventoryPurchasesPage,
+});
+
+const newPurchaseRoute = createRoute({
+  getParentRoute: () => inventoryRoute,
+  path: "purchases/new",
+  component: NewPurchasePage,
+});
+
 export const inventoryRouteTree = inventoryRoute.addChildren([
   inventoryIndexRoute,
   inventoryItemsRoute,
+  inventoryPurchasesRoute,
+  newPurchaseRoute,
   inventoryMovementsRoute,
 ]);
