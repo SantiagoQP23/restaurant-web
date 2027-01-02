@@ -1229,6 +1229,10 @@
     "purchaseEditHint": "Changing or removing a line adjusts the stock on its own.",
     "selectItemsHint": "Click an item to add it to the purchase.",
     "countPickHint": "Pick the items you will count. Unlimited items are not counted.",
-    "countHint": "Type what you found and press Enter or Save. Each answer corrects the stock right away."
+    "countHint": "Type what you found and press Enter or Save. Each answer corrects the stock right away.",
+    "servings": "Servings",
+    "costShare": "% of price",
+    "moveUp": "Move up",
+    "moveDown": "Move down"
   }
 }

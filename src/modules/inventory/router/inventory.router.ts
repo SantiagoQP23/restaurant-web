@@ -7,6 +7,8 @@ import { InventoryPurchasesPage } from "../pages/purchases.page";
 import { NewPurchasePage } from "../pages/new-purchase.page";
 import { InventoryCountsPage } from "../pages/counts.page";
 import { CountRunPage } from "../pages/count-run.page";
+import { InventoryRecipesPage } from "../pages/recipes.page";
+import { RecipeEditorPage } from "../pages/recipe-editor.page";
 
 export const inventoryRoute = createRoute({
   getParentRoute: () => appRoute,
@@ -58,6 +60,18 @@ const countRunRoute = createRoute({
   component: CountRunPage,
 });
 
+const inventoryRecipesRoute = createRoute({
+  getParentRoute: () => inventoryRoute,
+  path: "recipes",
+  component: InventoryRecipesPage,
+});
+
+const recipeEditorRoute = createRoute({
+  getParentRoute: () => inventoryRoute,
+  path: "recipes/$productId",
+  component: RecipeEditorPage,
+});
+
 export const inventoryRouteTree = inventoryRoute.addChildren([
   inventoryIndexRoute,
   inventoryItemsRoute,
@@ -65,5 +79,7 @@ export const inventoryRouteTree = inventoryRoute.addChildren([
   newPurchaseRoute,
   inventoryCountsRoute,
   countRunRoute,
+  inventoryRecipesRoute,
+  recipeEditorRoute,
   inventoryMovementsRoute,
 ]);

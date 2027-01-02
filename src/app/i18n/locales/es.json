@@ -1229,6 +1229,10 @@
     "purchaseEditHint": "Al cambiar o quitar una línea, el stock se ajusta solo.",
     "selectItemsHint": "Haz clic en un artículo para agregarlo a la compra.",
     "countPickHint": "Elige los artículos que vas a contar. Los ilimitados no se cuentan.",
-    "countHint": "Escribe lo que encontraste y pulsa Enter o Guardar. Cada respuesta corrige el stock al momento."
+    "countHint": "Escribe lo que encontraste y pulsa Enter o Guardar. Cada respuesta corrige el stock al momento.",
+    "servings": "Alcanza para",
+    "costShare": "% del precio",
+    "moveUp": "Subir",
+    "moveDown": "Bajar"
   }
 }
