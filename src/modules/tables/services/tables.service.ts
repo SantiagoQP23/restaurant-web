@@ -25,4 +25,31 @@ export class TablesService {
 
     return resp.data;
   };
+
+  /** Only flips the table between Disponible and Ocupada. */
+  static setAvailability = async (id: string, isAvailable: boolean) => {
+    const resp = await restaurantApi.patch<Table>(
+      `/tables/${id}/availability`,
+      {
+        isAvailable,
+      },
+    );
+    return resp.data;
+  };
+
+  static remove = async (id: string) => {
+    await restaurantApi.delete(`/tables/${id}`);
+  };
+
+  /**
+   * `tableIds`: every table of the zone in the new order. Moving tables to a
+   * zone is the same call with the zone's tables followed by the moved ones.
+   */
+  static reorder = async (areaId: string | null, tableIds: string[]) => {
+    const resp = await restaurantApi.patch<Table[]>("/tables/reorder", {
+      areaId,
+      tableIds,
+    });
+    return resp.data;
+  };
 }

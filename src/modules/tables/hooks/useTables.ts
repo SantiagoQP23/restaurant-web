@@ -24,7 +24,9 @@ export const useTables = () => {
     onError: (error) => {
       console.log("Error updating table", error);
       toast.error(
-        getErrorMessage(error, { fallback: i18n.t("actionErrors.tables.update") }),
+        getErrorMessage(error, {
+          fallback: i18n.t("actionErrors.tables.update"),
+        }),
       );
     },
   });
@@ -39,7 +41,9 @@ export const useTables = () => {
     onError: (error) => {
       console.log("Error creating table", error);
       toast.error(
-        getErrorMessage(error, { fallback: i18n.t("actionErrors.tables.create") }),
+        getErrorMessage(error, {
+          fallback: i18n.t("actionErrors.tables.create"),
+        }),
       );
     },
   });

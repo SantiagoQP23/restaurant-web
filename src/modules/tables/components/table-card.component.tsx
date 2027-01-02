@@ -1,41 +1,57 @@
-import { cn } from "@/shared/lib/utils";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-} from "@/shared/components/ui/card";
+import { useTranslation } from "react-i18next";
+import { Users } from "lucide-react";
+import { cn, formatCurrency } from "@/shared/lib/utils";
+import { Badge } from "@/shared/components/ui/badge";
 import type { Table } from "@/shared/models/table.model";
 import { useTableOrders } from "../hooks/useTableOrders";
-import { Badge } from "@/shared/components/ui/badge";
 
-type TableCardProps = {
+/** One table in the service grid: status, and its open orders when it has any. */
+export const TableCard = ({
+  table,
+  active,
+  onSelect,
+}: {
   table: Table;
   active: boolean;
   onSelect: (table: Table) => void;
-};
-
-export const TableCard = ({ table, active, onSelect }: TableCardProps) => {
-  const { hasOrders } = useTableOrders(table.id);
+}) => {
+  const { t } = useTranslation();
+  const { orders, totalAmount, isOccupied } = useTableOrders(
+    table.id,
+    table.isAvailable,
+  );
 
   return (
-    <Card
-      size="sm"
-      className={cn(hasOrders && "cursor-pointer", active && "border-primary")}
-      onClick={() => hasOrders && onSelect(table)}
+    <button
+      type="button"
+      onClick={() => onSelect(table)}
+      className={cn(
+        "grid gap-2 rounded-md border bg-card p-3 text-left transition-colors hover:bg-muted/50",
+        active && "ring-2 ring-foreground",
+      )}
     >
-      <CardHeader>
-        <div className="flex items-center justify-between gap-2">
-          <CardTitle>Mesa {table.name}</CardTitle>
-        </div>
-        <CardDescription>{table.chairs} sillas</CardDescription>
-      </CardHeader>
-      <CardContent className="flex justify-end">
-        <Badge variant={hasOrders ? "warning" : "success"}>
-          {!hasOrders ? "Disponible" : "Ocupada"}
+      <div className="flex items-start justify-between gap-2">
+        <span className="font-medium whitespace-nowrap">
+          {t("tables.card.table", { name: table.name })}
+        </span>
+        <Badge variant={isOccupied ? "warning" : "success"}>
+          {isOccupied
+            ? t("tables.details.occupied")
+            : t("tables.details.available")}
         </Badge>
-      </CardContent>
-    </Card>
+      </div>
+      <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <span className="flex items-center gap-1">
+          <Users className="size-3.5" />
+          {table.chairs ?? "—"}
+        </span>
+        {orders.length > 0 && (
+          <span className="tabular-nums">
+            {t("tables.activeCount", { count: orders.length })} ·{" "}
+            {formatCurrency(totalAmount)}
+          </span>
+        )}
+      </div>
+    </button>
   );
 };

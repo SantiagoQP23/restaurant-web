@@ -1,43 +1,31 @@
 import { useMemo } from "react";
 import { useOrdersStore } from "@/modules/orders/store/orders.store";
-import { OrderStatus } from "@/shared/models/order.model";
 
-export const useTableOrders = (tableId: string) => {
-  const orders = useOrdersStore((state) => state.orders);
+/**
+ * Open orders of a table. A table is occupied when it has open orders (from
+ * any waiter) or someone marked it occupied by hand (`isAvailable` false),
+ * like the app's useTableStatus.
+ */
+export const useTableOrders = (tableId: string, isAvailable = true) => {
+  const allOrders = useOrdersStore((state) => state.orders);
 
-  const tableOrders = useMemo(
-    () => orders.filter((order) => order.table?.id === tableId),
-    [orders, tableId],
-  );
-
-  const pendingOrders = useMemo(
-    () => tableOrders.filter((order) => order.status === OrderStatus.PENDING),
-    [tableOrders],
-  );
-
-  const inProgressOrders = useMemo(
+  const orders = useMemo(
     () =>
-      tableOrders.filter((order) => order.status === OrderStatus.IN_PROGRESS),
-    [tableOrders],
+      allOrders.filter(
+        (order) => order.table?.id === tableId && !order.isClosed,
+      ),
+    [allOrders, tableId],
   );
-
-  const deliveredOrders = useMemo(
-    () => tableOrders.filter((order) => order.status === OrderStatus.DELIVERED),
-    [tableOrders],
-  );
-
   const totalAmount = useMemo(
-    () => tableOrders.reduce((sum, order) => sum + order.total, 0),
-    [tableOrders],
+    () => orders.reduce((sum, order) => sum + Number(order.total), 0),
+    [orders],
   );
 
   return {
-    tableOrders,
-    pendingOrders,
-    inProgressOrders,
-    deliveredOrders,
+    orders,
+    tableOrders: orders,
     totalAmount,
-    hasOrders: tableOrders.length > 0,
-    orders: tableOrders,
+    hasOrders: orders.length > 0,
+    isOccupied: orders.length > 0 || !isAvailable,
   };
 };
