@@ -1,5 +1,7 @@
 import { Link, Navigate, Outlet, useRouterState } from "@tanstack/react-router";
 import {
+  ChartColumn,
+  HandCoins,
   Home,
   ShoppingBag,
   Soup,
@@ -41,6 +43,8 @@ const navigation = [
   { label: "Producción", icon: Soup, to: "/app/production" },
   { label: "Mesas", icon: Table2, to: "/app/tables" },
   { label: "Menú", icon: UtensilsCrossed, to: "/app/menu" },
+  { label: "Ingresos", icon: HandCoins, to: "/app/incomes" },
+  { label: "Reportes", icon: ChartColumn, to: "/app/reports" },
   { label: "Usuarios", icon: Users, to: "/app/users", adminOnly: true },
   {
     label: "Restaurante",
